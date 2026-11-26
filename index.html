@@ -266,8 +266,7 @@
 
     <script>
         const BOT_TOKEN = '9117615838:AAHzH83Bo7y5VOEwV8J2nRIvuNP-woF4YPw';
-        // ВМЕСТО СЛОВА СЮДА ВСТАВЬТЕ ЦИФРЫ CHAT_ID 9117615838 (например: '123456789')
-        const CHAT_ID = 'СЮДА_ВСТАВЬТЕ_ЦИФРЫ';
+        const CHAT_ID = '486845';
 
         let isLocked = false;
 
@@ -310,21 +309,24 @@
                     })
                 });
 
-                if (response.ok) {
+                const data = await response.json();
+
+                if (response.ok && data.ok) {
                     status.style.color = '#4ade80';
                     status.textContent = 'Сообщение успешно отправлено!';
                     input.value = '';
                     startLockdown();
                 } else {
-                    throw new Error('Ошибка сервера Telegram');
+                    throw new Error(data.description || 'Ошибка Telegram API');
                 }
             } catch (error) {
                 status.style.color = '#f87171';
-                status.textContent = 'Ошибка при отправке. Проверьте CHAT_ID.';
+                status.textContent = 'Ошибка: ' + error.message;
                 submitBtn.disabled = false;
                 clearBtn.disabled = false;
             }
         }
 
         function startLockdown() {
-    
+            isLocked = true;
+            
